@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "AutoApply AI Copilot",
+  "version": "1.0.0",
+  "description": "Autofills job applications and syncs positions with AutoApply AI.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://localhost:8000/*",
+    "https://*.railway.app/*"
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.lever.co/*",
+        "https://*.greenhouse.io/*",
+        "https://*.boards.greenhouse.io/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
